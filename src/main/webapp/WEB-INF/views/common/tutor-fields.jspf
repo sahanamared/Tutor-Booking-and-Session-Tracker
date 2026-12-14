@@ -1,0 +1,55 @@
+<div class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Full Name *</label>
+    <input type="text" name="fullName" class="form-control" required minlength="2" maxlength="100" value="<c:out value='${tutor.fullName}'/>">
+    <div class="invalid-feedback">Please enter the full name (min 2 characters).</div>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Email *</label>
+    <input type="email" name="email" class="form-control" required maxlength="100" value="<c:out value='${tutor.email}'/>">
+    <div class="invalid-feedback">Please enter a valid email address.</div>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Phone (10 digits) *</label>
+    <input type="text" name="phone" class="form-control" required pattern="[0-9]{10}" maxlength="10" value="<c:out value='${tutor.phone}'/>">
+    <div class="invalid-feedback">Phone number must be exactly 10 digits.</div>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Qualification *</label>
+    <input type="text" name="qualification" class="form-control" required maxlength="150" value="<c:out value='${tutor.qualification}'/>">
+    <div class="invalid-feedback">Qualification is required.</div>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Subjects / Specialization * <small class="text-muted">(comma separated)</small></label>
+    <input type="text" name="specialization" class="form-control" required maxlength="255" placeholder="e.g. Mathematics, Physics" value="<c:out value='${tutor.specialization}'/>">
+    <div class="invalid-feedback">Enter at least one subject.</div>
+  </div>
+  <div class="col-md-3">
+    <label class="form-label">Experience (years) *</label>
+    <input type="number" name="experienceYears" class="form-control" required min="0" max="60" value="${tutor.experienceYears}">
+    <div class="invalid-feedback">Enter 0 - 60.</div>
+  </div>
+  <div class="col-md-3">
+    <label class="form-label">Hourly Rate (&#8377;) *</label>
+    <input type="number" name="hourlyRate" class="form-control" required min="1" max="100000" step="0.01" value="${tutor.hourlyRate}">
+    <div class="invalid-feedback">Enter a rate greater than 0.</div>
+  </div>
+  <div class="col-12">
+    <label class="form-label">Availability summary</label>
+    <input type="text" name="availability" class="form-control" maxlength="255" placeholder="e.g. Weekdays 4 PM - 8 PM (set exact slots under Availability)" value="<c:out value='${tutor.availability}'/>">
+  </div>
+  <div class="col-12">
+    <label class="form-label">Bio</label>
+    <textarea name="bio" class="form-control" rows="3" maxlength="1000"><c:out value="${tutor.bio}"/></textarea>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Password <c:choose><c:when test="${pwRequired}">*</c:when><c:otherwise><small class="text-muted">(leave blank to keep current)</small></c:otherwise></c:choose></label>
+    <input type="password" name="password" class="form-control" minlength="6" maxlength="64" autocomplete="new-password" ${pwRequired ? 'required' : ''}>
+    <div class="invalid-feedback">Min 6 characters.</div>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Confirm Password</label>
+    <input type="password" name="confirmPassword" class="form-control" autocomplete="new-password" ${pwRequired ? 'required' : ''}>
+    <div class="invalid-feedback">Passwords must match.</div>
+  </div>
+</div>

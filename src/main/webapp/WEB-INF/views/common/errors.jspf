@@ -1,0 +1,6 @@
+<c:if test="${not empty errors}">
+  <div class="alert alert-danger">
+    <strong><i class="bi bi-exclamation-octagon me-1"></i>Please fix the following:</strong>
+    <ul class="mb-0 mt-1"><c:forEach items="${errors}" var="e"><li><c:out value="${e}"/></li></c:forEach></ul>
+  </div>
+</c:if>

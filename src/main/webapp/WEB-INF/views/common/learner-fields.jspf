@@ -1,0 +1,41 @@
+<div class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Full Name *</label>
+    <input type="text" name="fullName" class="form-control" required minlength="2" maxlength="100" value="<c:out value='${learner.fullName}'/>">
+    <div class="invalid-feedback">Please enter the full name (min 2 characters).</div>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Email *</label>
+    <input type="email" name="email" class="form-control" required maxlength="100" value="<c:out value='${learner.email}'/>">
+    <div class="invalid-feedback">Please enter a valid email address.</div>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Phone (10 digits) *</label>
+    <input type="text" name="phone" class="form-control" required pattern="[0-9]{10}" maxlength="10" value="<c:out value='${learner.phone}'/>">
+    <div class="invalid-feedback">Phone number must be exactly 10 digits.</div>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Education Level *</label>
+    <select name="educationLevel" class="form-select" required>
+      <option value="">Select...</option>
+      <c:forEach var="lv" items="${fn:split('School,Higher Secondary,Undergraduate,Postgraduate,Other', ',')}">
+        <option value="${lv}" ${learner.educationLevel eq lv ? 'selected' : ''}>${lv}</option>
+      </c:forEach>
+    </select>
+    <div class="invalid-feedback">Please select your education level.</div>
+  </div>
+  <div class="col-md-12">
+    <label class="form-label">Preferred Subject</label>
+    <input type="text" name="preferredSubject" class="form-control" maxlength="100" value="<c:out value='${learner.preferredSubject}'/>">
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Password <c:choose><c:when test="${pwRequired}">*</c:when><c:otherwise><small class="text-muted">(leave blank to keep current)</small></c:otherwise></c:choose></label>
+    <input type="password" name="password" class="form-control" minlength="6" maxlength="64" autocomplete="new-password" ${pwRequired ? 'required' : ''}>
+    <div class="invalid-feedback">Min 6 characters.</div>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Confirm Password</label>
+    <input type="password" name="confirmPassword" class="form-control" autocomplete="new-password" ${pwRequired ? 'required' : ''}>
+    <div class="invalid-feedback">Passwords must match.</div>
+  </div>
+</div>

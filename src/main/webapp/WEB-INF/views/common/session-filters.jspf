@@ -1,0 +1,15 @@
+<form method="get" action="${ctx}${filterAction}" class="row g-2 mb-3">
+  <c:if test="${not empty view and view ne 'all'}"><input type="hidden" name="view" value="<c:out value='${view}'/>"></c:if>
+  <div class="col-md-4"><input type="text" name="q" class="form-control" placeholder="Search tutor, learner or subject" value="<c:out value='${param.q}'/>"></div>
+  <div class="col-md-3">
+    <select name="status" class="form-select">
+      <option value="">All statuses</option>
+      <c:forEach items="${statuses}" var="st"><option value="${st}" ${param.status eq st ? 'selected' : ''}>${st}</option></c:forEach>
+    </select>
+  </div>
+  <div class="col-md-3"><input type="date" name="date" class="form-control" value="<c:out value='${param.date}'/>"></div>
+  <div class="col-md-2 d-flex gap-2">
+    <button class="btn btn-primary flex-fill" type="submit"><i class="bi bi-search"></i> Search</button>
+    <a class="btn btn-outline-secondary" href="${ctx}${filterAction}${not empty view and view ne 'all' ? '?view=' : ''}${not empty view and view ne 'all' ? view : ''}" title="Clear search"><i class="bi bi-x-lg"></i></a>
+  </div>
+</form>

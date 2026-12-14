@@ -1,0 +1,82 @@
+<c:choose>
+<c:when test="${empty sessionList}">
+  <div class="empty-state"><i class="bi bi-calendar-x"></i><p class="mb-0">No sessions found.</p></div>
+</c:when>
+<c:otherwise>
+<div class="table-responsive">
+<table class="table table-hover align-middle mb-0">
+  <thead><tr>
+    <th>#</th>
+    <c:if test="${role ne 'tutor'}"><th>Tutor</th></c:if>
+    <c:if test="${role ne 'learner'}"><th>Learner</th></c:if>
+    <th>Subject</th><th>Date</th><th>Time</th><th>Amount</th><th>Status</th>
+    <c:if test="${not compact}"><th class="text-end">Actions</th></c:if>
+  </tr></thead>
+  <tbody>
+  <c:forEach items="${sessionList}" var="s">
+    <tr>
+      <td>${s.sessionId}</td>
+      <c:if test="${role ne 'tutor'}"><td><c:out value="${s.tutorName}"/></td></c:if>
+      <c:if test="${role ne 'learner'}"><td><c:out value="${s.learnerName}"/></td></c:if>
+      <td><c:out value="${s.subject}"/>
+        <c:if test="${not empty s.remarks}"><div class="small text-muted"><c:out value="${s.remarks}"/></div></c:if></td>
+      <td class="text-nowrap">${s.sessionDate}</td>
+      <td class="text-nowrap">${s.startTime} - ${s.endTime}<div class="small text-muted">${s.duration} min</div></td>
+      <td class="text-nowrap">&#8377;<fmt:formatNumber value="${s.totalAmount}" minFractionDigits="2" maxFractionDigits="2"/></td>
+      <td><span class="badge status-${s.sessionStatus}">${s.sessionStatus}</span></td>
+      <c:if test="${not compact}">
+      <td class="text-end text-nowrap">
+        <c:choose>
+          <c:when test="${role eq 'admin'}">
+            <form method="post" action="${ctx}/admin/sessions/status" class="d-inline-flex gap-1">
+              <input type="hidden" name="id" value="${s.sessionId}">
+              <select name="status" class="form-select form-select-sm" style="width:auto">
+                <c:forEach items="${statuses}" var="st"><option value="${st}" ${st eq s.sessionStatus ? 'selected' : ''}>${st}</option></c:forEach>
+              </select>
+              <button class="btn btn-sm btn-outline-primary" title="Update status"><i class="bi bi-check2"></i></button>
+            </form>
+            <form method="post" action="${ctx}/admin/sessions/delete" class="d-inline js-confirm" data-message="Delete session #${s.sessionId} permanently?">
+              <input type="hidden" name="id" value="${s.sessionId}">
+              <button class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>
+            </form>
+          </c:when>
+          <c:when test="${role eq 'tutor'}">
+            <c:if test="${s.sessionStatus eq 'Pending'}">
+              <form method="post" action="${ctx}/tutor/requests/respond" class="d-inline">
+                <input type="hidden" name="id" value="${s.sessionId}"><input type="hidden" name="decision" value="approve">
+                <button class="btn btn-sm btn-success"><i class="bi bi-check-lg"></i> Approve</button>
+              </form>
+              <form method="post" action="${ctx}/tutor/requests/respond" class="d-inline js-confirm" data-message="Reject this booking request?">
+                <input type="hidden" name="id" value="${s.sessionId}"><input type="hidden" name="decision" value="reject">
+                <button class="btn btn-sm btn-outline-danger"><i class="bi bi-x-lg"></i> Reject</button>
+              </form>
+            </c:if>
+            <c:if test="${s.sessionStatus eq 'Approved'}">
+              <form method="post" action="${ctx}/tutor/sessions/status" class="d-inline">
+                <input type="hidden" name="id" value="${s.sessionId}"><input type="hidden" name="status" value="Completed">
+                <button class="btn btn-sm btn-primary"><i class="bi bi-flag"></i> Complete</button>
+              </form>
+              <form method="post" action="${ctx}/tutor/sessions/status" class="d-inline js-confirm" data-message="Cancel this approved session?">
+                <input type="hidden" name="id" value="${s.sessionId}"><input type="hidden" name="status" value="Cancelled">
+                <button class="btn btn-sm btn-outline-danger"><i class="bi bi-x-lg"></i> Cancel</button>
+              </form>
+            </c:if>
+          </c:when>
+          <c:otherwise>
+            <c:if test="${s.sessionStatus eq 'Pending' or s.sessionStatus eq 'Approved'}">
+              <form method="post" action="${ctx}/learner/cancel" class="d-inline js-confirm" data-message="Cancel your booking for ${fn:escapeXml(s.subject)} on ${s.sessionDate}?">
+                <input type="hidden" name="id" value="${s.sessionId}">
+                <button class="btn btn-sm btn-outline-danger"><i class="bi bi-x-circle"></i> Cancel</button>
+              </form>
+            </c:if>
+          </c:otherwise>
+        </c:choose>
+      </td>
+      </c:if>
+    </tr>
+  </c:forEach>
+  </tbody>
+</table>
+</div>
+</c:otherwise>
+</c:choose>

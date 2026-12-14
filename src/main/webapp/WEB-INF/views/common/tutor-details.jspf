@@ -1,0 +1,38 @@
+<div class="card panel mb-3">
+  <div class="card-body">
+    <div class="d-flex gap-3 align-items-center mb-3">
+      <div class="avatar">${fn:toUpperCase(fn:substring(tutor.fullName, 0, 1))}</div>
+      <div>
+        <h5 class="mb-0"><c:out value="${tutor.fullName}"/></h5>
+        <div class="text-muted"><c:out value="${tutor.qualification}"/></div>
+      </div>
+      <div class="ms-auto text-end">
+        <div class="fs-4 fw-bold text-brand">&#8377;<fmt:formatNumber value="${tutor.hourlyRate}" maxFractionDigits="2"/></div>
+        <div class="small text-muted">per hour</div>
+      </div>
+    </div>
+    <div class="mb-2">
+      <c:forEach var="sub" items="${fn:split(tutor.specialization, ',')}"><span class="badge bg-primary-subtle text-primary-emphasis me-1"><c:out value="${fn:trim(sub)}"/></span></c:forEach>
+    </div>
+    <div class="row g-2 small">
+      <div class="col-md-4"><i class="bi bi-award me-1 text-brand"></i><strong>${tutor.experienceYears}</strong> years of experience</div>
+      <c:if test="${role eq 'admin'}">
+        <div class="col-md-4"><i class="bi bi-envelope me-1 text-brand"></i><c:out value="${tutor.email}"/></div>
+        <div class="col-md-4"><i class="bi bi-telephone me-1 text-brand"></i><c:out value="${tutor.phone}"/></div>
+      </c:if>
+      <div class="col-12"><i class="bi bi-clock me-1 text-brand"></i><c:out value="${empty tutor.availability ? 'Availability not specified' : tutor.availability}"/></div>
+    </div>
+    <c:if test="${not empty tutor.bio}"><hr><p class="mb-0"><c:out value="${tutor.bio}"/></p></c:if>
+  </div>
+</div>
+<div class="card panel mb-3">
+  <div class="card-header"><span><i class="bi bi-calendar-week me-1"></i>Weekly Available Slots</span></div>
+  <c:choose>
+    <c:when test="${empty slots}"><div class="empty-state"><i class="bi bi-clock-history"></i>No slots published yet.</div></c:when>
+    <c:otherwise>
+      <ul class="list-group list-group-flush">
+        <c:forEach items="${slots}" var="a"><li class="list-group-item d-flex justify-content-between"><span>${a.dayOfWeek}</span><span class="text-muted">${a.startTime} - ${a.endTime}</span></li></c:forEach>
+      </ul>
+    </c:otherwise>
+  </c:choose>
+</div>
